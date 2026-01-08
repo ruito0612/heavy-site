@@ -2,108 +2,64 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>ULTRA HEAVY GEORGE</title>
+<title>Heavy George Site</title>
 <style>
   body {
-    margin: 0;
-    background: #000;
-    color: #fff;
+    background: #111;
+    color: white;
     font-family: sans-serif;
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 80px);
-    gap: 4px;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
   }
   img {
-    width: 80px;
-    height: auto;
+    width: 100%;
+  }
+  .question {
+    margin: 40px 0;
+    text-align: center;
   }
   button {
-    font-size: 22px;
-    padding: 12px 40px;
-    margin: 20px;
+    font-size: 20px;
+    margin: 10px;
+    padding: 10px 30px;
+    cursor: pointer;
   }
 </style>
 </head>
 <body>
 
-<h1>ジョージ様 超重量サイト</h1>
+<h1>ジョージ様ギャラリー</h1>
 
-<div class="grid" id="imgs"></div>
+<div class="grid">
+  <!-- 同じ画像を大量に表示して容量＆描画負荷を上げる -->
+  <!-- 数字を増やせば増やすほど重くなる -->
+  <script>
+    for (let i = 0; i < 300; i++) {
+      document.write('<img src="george.png?x=' + i + '">');
+    }
+  </script>
+</div>
 
-<h2>ジョージ様は好きですか？</h2>
-<button onclick="download()">はい</button>
-<button onclick="download()">いいえ</button>
-
-<canvas id="c"></canvas>
+<div class="question">
+  <h2>ジョージ様は好きですか？</h2>
+  <button onclick="downloadImages()">はい</button>
+  <button onclick="downloadImages()">いいえ</button>
+</div>
 
 <script>
-/* =========================
-   ① 巨大ダミーデータ（容量爆増）
-   ========================= */
-const MASSIVE_DATA = `
-${"A".repeat(5_000_000)}
-${"B".repeat(5_000_000)}
-${"C".repeat(5_000_000)}
-`;
-// ↑ これだけでHTMLが約15MB
-
-/* =========================
-   ② 画像を大量生成
-   ========================= */
-const container = document.getElementById("imgs");
-for (let i = 0; i < 2000; i++) {
-  const img = document.createElement("img");
-  img.src = "george.png?x=" + i;
-  container.appendChild(img);
-}
-
-/* =========================
-   ③ 無意味に重い配列
-   ========================= */
-const trash = [];
-for (let i = 0; i < 3_000_000; i++) {
-  trash.push(Math.random());
-}
-
-/* =========================
-   ④ Canvasで無駄描画
-   ========================= */
-const canvas = document.getElementById("c");
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-function draw() {
-  for (let i = 0; i < 20000; i++) {
-    ctx.fillStyle = `rgb(${i%255},${(i*2)%255},${(i*3)%255})`;
-    ctx.fillRect(
-      Math.random() * canvas.width,
-      Math.random() * canvas.height,
-      2,
-      2
-    );
-  }
-  requestAnimationFrame(draw);
-}
-draw();
-
-/* =========================
-   ⑤ DL（前と同じ）
-   ========================= */
-function download() {
-  let i = 0;
-  const t = setInterval(() => {
-    i++;
+function downloadImages() {
+  // 同じ画像を50回ダウンロード
+  for (let i = 1; i <= 50; i++) {
     const a = document.createElement("a");
     a.href = "george.png";
     a.download = "george_" + i + ".png";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    if (i >= 50) clearInterval(t);
-  }, 300);
+  }
 }
 </script>
 
